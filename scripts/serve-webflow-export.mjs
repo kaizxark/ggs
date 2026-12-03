@@ -376,7 +376,14 @@ function suppressBadge(html) {
     "html.w-mod-js:not(.w-mod-ix3) .hero-section.hero-section *,html.w-mod-js:not(.w-mod-ix3) .navbar.navbar .navigation-button *{visibility:visible!important;opacity:1!important}" +
     "@media(max-width:767px){.gks-footer-ticker-emblem{width:72px;height:72px}}" +
     GKS_POLISH_STYLES +
-    "</style>";
+    "</style>" +
+    '<link rel="manifest" href="/manifest.webmanifest">' +
+    '<meta name="theme-color" content="#f7f3eb">' +
+    '<meta name="mobile-web-app-capable" content="yes">' +
+    '<meta name="apple-mobile-web-app-capable" content="yes">' +
+    '<meta name="apple-mobile-web-app-status-bar-style" content="default">' +
+    '<meta name="apple-mobile-web-app-title" content="Global Kids">' +
+    '<script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){})})}</script>';
   return html.includes("</head>") ? html.replace("</head>", style + "</head>") : style + html;
 }
 

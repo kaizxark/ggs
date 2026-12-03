@@ -85,6 +85,16 @@ const trpcClient = trpc.createClient({
   ],
 });
 
+// Register minimal network-first Service Worker so Android Chrome installs
+// Global Kids as a true standalone WebAPK (no URL bar or browser 3-dots menu).
+if (typeof window !== "undefined" && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("/sw.js", { scope: "/" })
+      .catch(() => {});
+  });
+}
+
 createRoot(document.getElementById("root")!).render(
   <trpc.Provider client={trpcClient} queryClient={queryClient}>
     <QueryClientProvider client={queryClient}>

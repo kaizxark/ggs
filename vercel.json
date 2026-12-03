@@ -29,11 +29,37 @@
       ]
     },
     {
-      "source": "/(logo|favicon|apple-touch-icon)(-[0-9]+)?\\.png",
+      "source": "/(logo|favicon|apple-touch-icon|icon|icon-maskable)(-[0-9]+)?\\.png",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
         }
       ]
     }
@@ -56,7 +82,7 @@
       "destination": "/app.html"
     },
     {
-      "source": "/((?!$|api/|assets/|school-assets/|app\\.html|.*\\.html$).*)",
+      "source": "/((?!$|api/|assets/|school-assets/|sw\\.js$|manifest\\.webmanifest$|app\\.html|.*\\.(?:html|png|jpg|jpeg|gif|svg|ico|webp|txt|json|webmanifest)$).*)",
       "destination": "/app.html"
     }
   ],
