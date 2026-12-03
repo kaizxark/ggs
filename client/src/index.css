@@ -622,11 +622,11 @@ button.breadcrumb-root:hover { color: var(--brand); }
    room costs the chart column little, because the chart is fluid anyway. */
 .dashboard-grid-top { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: stretch; }
 .dashboard-grid-top > .panel { display: flex; flex-direction: column; height: 100%; min-height: 0; }
-.dashboard-grid-top > .panel > .class-watch-list { flex: 1 1 0; min-height: 0; }
+.dashboard-grid-top > .panel > .class-watch-list { flex: 1 1 auto; min-height: 220px; }
 .dashboard-grid-mid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
-.dashboard-grid-mid > .panel { display: flex; flex-direction: column; height: 100%; }
+.dashboard-grid-mid > .panel { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 .dashboard-grid-mid > .panel > .attention-list,
-.dashboard-grid-mid > .panel > .activity-list { flex: 1; }
+.dashboard-grid-mid > .panel > .activity-list { flex: 1 1 auto; }
 .panel { min-width: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-panel); }
 .panel-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; padding: 20px 24px 16px; border-bottom: 1px solid var(--border-subtle); }
 .dashboard-attendance-controls { display: flex; min-width: 0; align-items: center; gap: 8px; }
@@ -1825,6 +1825,11 @@ img.avatar { display: inline-block; object-fit: cover; vertical-align: middle; }
 }
 @media (max-width: 1140px) {
   .dashboard-grid-top, .dashboard-grid-mid { grid-template-columns: 1fr; }
+  .dashboard-grid-top > .panel,
+  .dashboard-grid-mid > .panel { height: auto; }
+  .dashboard-grid-top > .panel > .class-watch-list { flex: none; min-height: 0; max-height: 360px; }
+  .dashboard-grid-mid > .panel > .attention-list,
+  .dashboard-grid-mid > .panel > .activity-list { flex: none; }
   .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .metric-block:nth-child(3) { border-left: 0; border-top: 1px solid var(--border); }
   .metric-block:nth-child(4) { border-top: 1px solid var(--border); }
@@ -2032,9 +2037,9 @@ img.avatar { display: inline-block; object-fit: cover; vertical-align: middle; }
   .pupil-result-list { padding-inline: 15px; }
   .pupil-list { padding-inline: 8px; }
   .pupil-detail-grid { grid-template-columns: 1fr; padding-inline: 15px; }
-  .class-watch-list { padding-inline: 8px; }
+  .class-watch-list { padding-inline: 14px; }
   .class-watch-row { gap: 10px; }
-  .class-watch-meter { width: 104px; }
+  .class-watch-meter { width: 108px; }
   .class-watch-teacher { display: none; }
   .health-grid.two, .health-grid.three { grid-template-columns: 1fr; }
 }
