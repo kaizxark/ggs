@@ -38,7 +38,10 @@ self.addEventListener("fetch", event => {
   // Navigation requests: always network-first so deployments & dashboard routes are never stale.
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request).catch(() => caches.match("/dashboard") || caches.match("/login") || Response.error())
+      fetch(request).catch(async () => {
+        const cached = (await caches.match(request)) || (await caches.match("/dashboard")) || (await caches.match("/login"));
+        return cached || Response.error();
+      })
     );
     return;
   }
