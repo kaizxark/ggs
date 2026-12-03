@@ -1,9 +1,9 @@
 {
-  "id": "/",
+  "id": "/dashboard",
   "name": "Global Kids School",
   "short_name": "Global Kids",
   "description": "Global Kids School — a calmer operating system for modern school leadership.",
-  "start_url": "/",
+  "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f7f3eb",
